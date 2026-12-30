@@ -123,6 +123,7 @@ private fun ProfileDetailCard(
     val icon = when (profile.type) {
         ProfileType.BALANCED -> Icons.Rounded.Balance
         ProfileType.GAMING -> Icons.Rounded.SportsEsports
+        ProfileType.EXTREME -> Icons.Rounded.WarningAmber
         ProfileType.POWER_SAVER -> Icons.Rounded.BatterySaver
     }
 

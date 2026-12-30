@@ -34,6 +34,19 @@ enum class ProfileType(
             "Giữ driver GPU gốc tránh lỗi đồ họa PowerVR/IMG"
         )
     ),
+    EXTREME(
+        id = "extreme",
+        title = "Esports",
+        subtitle = "Vắt kiệt xung nhịp & khóa 120Hz",
+        badge = "MAX HIỆU NĂNG",
+        description = "Chế độ ép xung mềm tối đa không cần root: bật Fixed Performance Mode (giữ sàn xung CPU/GPU cao), tắt sạch hoạt ảnh 0.0x, siết cache nền còn 8 app và tối ưu phản hồi cảm ứng.",
+        highlights = listOf(
+            "Bật Fixed Performance Mode (Android CPU/GPU boost)",
+            "Khóa 120 Hz + speed_mode = 1 + hoạt ảnh 0.0x",
+            "Siết tối đa app nền (max_cached_processes=8) + kill-all",
+            "Tắt quét Wi-Fi/BLE ngầm giảm ping spike & giật lag"
+        )
+    ),
     POWER_SAVER(
         id = "power_saver",
         title = "Tiết kiệm pin",

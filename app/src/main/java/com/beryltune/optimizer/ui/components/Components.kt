@@ -32,12 +32,14 @@ import com.beryltune.optimizer.ui.theme.BerylColors
 fun profileAccent(type: ProfileType): Color = when (type) {
     ProfileType.BALANCED -> BerylColors.Balanced
     ProfileType.GAMING -> BerylColors.Gaming
+    ProfileType.EXTREME -> BerylColors.Danger
     ProfileType.POWER_SAVER -> BerylColors.PowerSaver
 }
 
 fun profileBg(type: ProfileType): Color = when (type) {
     ProfileType.BALANCED -> BerylColors.BalancedBg
     ProfileType.GAMING -> BerylColors.GamingBg
+    ProfileType.EXTREME -> BerylColors.DangerBg
     ProfileType.POWER_SAVER -> BerylColors.PowerSaverBg
 }
 

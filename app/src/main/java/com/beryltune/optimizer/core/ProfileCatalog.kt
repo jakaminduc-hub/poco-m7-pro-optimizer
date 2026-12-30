@@ -18,6 +18,7 @@ object ProfileCatalog {
         return when (type) {
             ProfileType.BALANCED -> buildBalanced(useLegacyHyperOs1Key)
             ProfileType.GAMING -> buildGaming(useLegacyHyperOs1Key)
+            ProfileType.EXTREME -> buildExtreme(useLegacyHyperOs1Key)
             ProfileType.POWER_SAVER -> buildPowerSaver(useLegacyHyperOs1Key)
         }
     }
@@ -135,6 +136,11 @@ object ProfileCatalog {
             SettingsNamespace.SYSTEM, "speed_mode", "0",
             "Chế độ tốc độ mặc định", "Cân bằng xung nhịp Dimensity 7025 Ultra & nhiệt độ"
         )
+        actions += TweakAction.ShellCommand(
+            command = "cmd power set-fixed-performance-mode-enabled false",
+            label = "Tắt Fixed Performance Mode",
+            note = "Cho phép CPU/GPU hạ xung tự nhiên khi nhàn rỗi"
+        )
         actions += TweakAction.PutSetting(
             SettingsNamespace.GLOBAL, "cached_apps_freezer", "device_default",
             "Cached Apps Freezer", "Giữ đa nhiệm tự nhiên trên 8/12GB LPDDR4X"
@@ -162,6 +168,11 @@ object ProfileCatalog {
             SettingsNamespace.SYSTEM, "speed_mode", "1",
             "Bật HyperOS Speed Mode", "Ưu tiên hiệu năng xử lý cho Dimensity 7025 Ultra"
         )
+        actions += TweakAction.ShellCommand(
+            command = "cmd power set-fixed-performance-mode-enabled false",
+            label = "Tắt Fixed Performance Mode",
+            note = "Giữ nhiệt ổn định hơn khi chơi game dài (bật chế độ Esports nếu muốn ép sàn xung)"
+        )
         actions += TweakAction.PutSetting(
             SettingsNamespace.GLOBAL, "cached_apps_freezer", "enabled",
             "Đóng băng app chạy nền", "Giải phóng RAM & CPU khi chơi game nặng"
@@ -183,6 +194,56 @@ object ProfileCatalog {
         )
     }
 
+    private fun buildExtreme(useLegacyHyperOs1Key: Boolean): OptimizationProfile {
+        val actions = mutableListOf<TweakAction>()
+        actions += refreshRateActions(120, if (useLegacyHyperOs1Key) 1 else 2)
+        actions += animationScaleActions("0.0")
+        actions += TweakAction.PutSetting(
+            SettingsNamespace.SYSTEM, "speed_mode", "1",
+            "Bật HyperOS Speed Mode", "Ép ưu tiên hiệu năng cao nhất trên HyperOS"
+        )
+        actions += TweakAction.ShellCommand(
+            command = "cmd power set-fixed-performance-mode-enabled true",
+            label = "Bật Fixed Performance Mode",
+            note = "Giữ sàn xung CPU/GPU ở mức cao khi màn hình sáng (mức tối đa không cần root)"
+        )
+        actions += TweakAction.PutSetting(
+            SettingsNamespace.GLOBAL, "cached_apps_freezer", "enabled",
+            "Đóng băng mạnh app nền", "Ngăn app nền tranh chấp CPU với game"
+        )
+        actions += TweakAction.PutSetting(
+            SettingsNamespace.GLOBAL, "activity_manager_constants", "max_cached_processes=8",
+            "Giới hạn cache nền = 8", "Dành tối đa RAM LPDDR4X cho game nặng"
+        )
+        actions += TweakAction.PutSetting(
+            SettingsNamespace.GLOBAL, "wifi_scan_throttle_enabled", "1",
+            "Giới hạn quét Wi-Fi nền", "Hạn chế tụt FPS & tăng ping khi giao tranh"
+        )
+        actions += TweakAction.PutSetting(
+            SettingsNamespace.GLOBAL, "wifi_scan_always_enabled", "0",
+            "Tắt quét Wi-Fi khi tắt Wi-Fi", "Giảm đánh thức modem & CPU"
+        )
+        actions += TweakAction.PutSetting(
+            SettingsNamespace.GLOBAL, "ble_scan_always_enabled", "0",
+            "Tắt quét Bluetooth nền", "Cắt ngắt quãng từ dịch vụ định vị BLE"
+        )
+        actions += TweakAction.PutSetting(
+            SettingsNamespace.SECURE, "long_press_timeout", "300",
+            "Giảm độ trễ nhấn giữ (300ms)", "Cảm giác phản hồi cảm ứng nhanh hơn"
+        )
+        actions += TweakAction.ShellCommand(
+            command = "am kill-all",
+            label = "Giải phóng RAM ngay lập tức",
+            note = "Đóng các tiến trình nền tạm trước khi vào trận"
+        )
+        return OptimizationProfile(
+            type = ProfileType.EXTREME,
+            actions = actions,
+            recommendedDexoptMode = "speed",
+            cautionNote = "Cảnh báo: Chế độ Esports có thể làm máy nóng hơn +4–6°C và hao pin nhanh. Nên tháo ốp lưng hoặc dùng quạt tản nhiệt khi chơi dài; chuyển về Cân bằng sau khi chơi xong."
+        )
+    }
+
     private fun buildPowerSaver(useLegacyHyperOs1Key: Boolean): OptimizationProfile {
         val actions = mutableListOf<TweakAction>()
         actions += refreshRateActions(60, if (useLegacyHyperOs1Key) 1 else 2)
@@ -190,6 +251,11 @@ object ProfileCatalog {
         actions += TweakAction.PutSetting(
             SettingsNamespace.SYSTEM, "speed_mode", "0",
             "Tắt Speed Mode", "Hạ mức ưu tiên xung đỉnh, ưu tiên mát và tiết kiệm pin"
+        )
+        actions += TweakAction.ShellCommand(
+            command = "cmd power set-fixed-performance-mode-enabled false",
+            label = "Tắt Fixed Performance Mode",
+            note = "Tối đa thời lượng pin 5110mAh"
         )
         actions += TweakAction.PutSetting(
             SettingsNamespace.GLOBAL, "wifi_scan_throttle_enabled", "1",

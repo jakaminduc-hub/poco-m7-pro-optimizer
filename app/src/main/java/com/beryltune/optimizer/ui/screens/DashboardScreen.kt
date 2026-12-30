@@ -320,6 +320,20 @@ fun DashboardScreen(
                     onClick = { onApplyProfile(ProfileType.GAMING) },
                     modifier = Modifier.weight(1f)
                 )
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                QuickProfileTile(
+                    type = ProfileType.EXTREME,
+                    icon = Icons.Rounded.Speed,
+                    isActive = state.activeProfileId == ProfileType.EXTREME.id,
+                    enabled = !state.isBusy,
+                    onClick = { onApplyProfile(ProfileType.EXTREME) },
+                    modifier = Modifier.weight(1f)
+                )
                 QuickProfileTile(
                     type = ProfileType.POWER_SAVER,
                     icon = Icons.Rounded.BatterySaver,

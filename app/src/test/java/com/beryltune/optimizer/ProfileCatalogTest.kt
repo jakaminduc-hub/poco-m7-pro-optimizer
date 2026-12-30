@@ -46,4 +46,15 @@ class ProfileCatalogTest {
         assertEquals(BloatRiskLevel.PROTECTED, byPkg["com.miui.powerkeeper"]?.risk)
         assertEquals(BloatRiskLevel.PROTECTED, byPkg["com.mi.android.globallauncher"]?.risk)
     }
+
+    @Test
+    fun extremeProfileEnablesFixedPerformanceModeAndBalancedResetsIt() {
+        val extreme = ProfileCatalog.buildProfile(ProfileType.EXTREME, hyperOsMajor = 2)
+        val balanced = ProfileCatalog.buildProfile(ProfileType.BALANCED, hyperOsMajor = 2)
+        val extremeCmds = extreme.actions.map { it.toShellCommand() }
+        val balancedCmds = balanced.actions.map { it.toShellCommand() }
+        assertTrue(extremeCmds.contains("cmd power set-fixed-performance-mode-enabled true"))
+        assertTrue(extremeCmds.contains("settings put global activity_manager_constants max_cached_processes=8"))
+        assertTrue(balancedCmds.contains("cmd power set-fixed-performance-mode-enabled false"))
+    }
 }
